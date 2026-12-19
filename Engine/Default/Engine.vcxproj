@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{F2775181-BCFD-50CC-ACFD-994999F259C8}</ProjectGuid><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><ConfigurationType>DynamicLibrary</ConfigurationType><PlatformToolset>v145</PlatformToolset><CharacterSet>Unicode</CharacterSet><UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries><UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <DnfRoot>$(MSBuildThisFileDirectory)..\..\</DnfRoot>
+    <OutDir>$(DnfRoot)Build\Bin\$(Configuration)\</OutDir>
+    <IntDir>$(DnfRoot)Build\Obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <Fx11IncludeRoot Condition="'$(Fx11IncludeRoot)'==''">$(DnfRoot)External\Fx11\Include</Fx11IncludeRoot>
+    <Fx11LibRoot Condition="'$(Fx11LibRoot)'==''">$(DnfRoot)External\Fx11\Lib\x64</Fx11LibRoot>
+    <JsonIncludeRoot Condition="'$(JsonIncludeRoot)'==''">$(DnfRoot)Shared</JsonIncludeRoot>
+    <TargetName>Engine</TargetName>
+  </PropertyGroup>
+  <PropertyGroup>
+    <EffectsLib Condition="'$(Configuration)'=='Debug'">Effects11d.lib</EffectsLib>
+    <EffectsLib Condition="'$(Configuration)'=='Release'">Effects11.lib</EffectsLib>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard><ConformanceMode>true</ConformanceMode>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions><WarningLevel>Level4</WarningLevel><MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\Public;$(DnfRoot)Core\Public;$(DnfRoot)Engine\Public;$(ProjectDir)..\Private;$(Fx11IncludeRoot);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;UNICODE;_UNICODE;ENGINE_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link><AdditionalLibraryDirectories>$(Fx11LibRoot);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories><AdditionalDependencies>oleaut32.lib;mfuuid.lib;mf.lib;mfplat.lib;xaudio2.lib;winmm.lib;d3d11.lib;dxgi.lib;d3dcompiler.lib;d2d1.lib;dwrite.lib;dinput8.lib;dxguid.lib;windowscodecs.lib;ole32.lib;$(EffectsLib);%(AdditionalDependencies)</AdditionalDependencies></Link>
+  </ItemDefinitionGroup>
+  <Target Name="EnsureShaderDirectory" BeforeTargets="FxCompile">
+    <MakeDir Directories="$(OutDir)ShaderFiles" />
+  </Target>
+  <ItemGroup>
+    <ClInclude Include="..\Private\MoviePlayer.h" />
+    <ClInclude Include="..\Private\MoviePlayer_Playback.h" />
+    <ClInclude Include="..\Private\SoundManager.h" />
+    <ClInclude Include="..\Private\PipeLine.h" />
+    <ClInclude Include="..\Public\Camera.h" />
+    <ClInclude Include="..\Private\BC7Texture.h" />
+    <ClInclude Include="..\Private\FontManager.h" />
+    <ClInclude Include="..\Private\GraphicDevice.h" />
+    <ClInclude Include="..\Private\InputDevice.h" />
+    <ClInclude Include="..\Private\Layer.h" />
+    <ClInclude Include="..\Private\LevelManager.h" />
+    <ClInclude Include="..\Private\ObjectManager.h" />
+    <ClInclude Include="..\Private\PrototypeManager.h" />
+    <ClInclude Include="..\Private\Renderer.h" />
+    <ClInclude Include="..\Public\SpriteAnimation.h" />
+    <ClInclude Include="..\Public\Sprite.h" />
+    <ClInclude Include="..\Private\Timer.h" />
+    <ClInclude Include="..\Private\TimerManager.h" />
+    <ClInclude Include="..\Public\Component.h" />
+    <ClInclude Include="..\Public\Engine_Defines.h" />
+    <ClInclude Include="..\Public\Engine_StdDefines.h" />
+    <ClInclude Include="..\Public\Engine_Enums.h" />
+    <ClInclude Include="..\Public\Engine_Function.h" />
+    <ClInclude Include="..\Public\Engine_Macro.h" />
+    <ClInclude Include="..\Public\Engine_Struct.h" />
+    <ClInclude Include="..\Public\Engine_Typedef.h" />
+    <ClInclude Include="..\Public\GameInstance.h" />
+    <ClInclude Include="..\Public\ScreenEffect.h" />
+    <ClInclude Include="..\Public\GameObject.h" />
+    <ClInclude Include="..\Public\SpriteObject.h" />
+    <ClInclude Include="..\Public\Level.h" />
+    <ClInclude Include="..\Public\Prototype.h" />
+    <ClInclude Include="..\Public\Shader.h" />
+    <ClInclude Include="..\Public\Texture.h" />
+    <ClInclude Include="..\Public\Transform.h" />
+    <ClInclude Include="..\Public\UIObject.h" />
+    <ClInclude Include="..\Public\VIBuffer.h" />
+    <ClInclude Include="..\Public\VIBufferRect.h" />
+    <ClCompile Include="..\Private\MoviePlayer.cpp" />
+    <ClCompile Include="..\Private\SoundManager.cpp" />
+    <ClCompile Include="..\Private\PipeLine.cpp" />
+    <ClCompile Include="..\Private\Camera.cpp" />
+    <ClCompile Include="..\Private\BC7Texture.cpp" />
+    <ClCompile Include="..\Private\Component.cpp" />
+    <ClCompile Include="..\Private\FontManager.cpp" />
+    <ClCompile Include="..\Private\GameInstance.cpp" />
+    <ClCompile Include="..\Private\GameObject.cpp" />
+    <ClCompile Include="..\Private\SpriteObject.cpp" />
+    <ClCompile Include="..\Private\GraphicDevice.cpp" />
+    <ClCompile Include="..\Private\ScreenEffect.cpp" />
+    <ClCompile Include="..\Private\InputDevice.cpp" />
+    <ClCompile Include="..\Private\Layer.cpp" />
+    <ClCompile Include="..\Private\Level.cpp" />
+    <ClCompile Include="..\Private\LevelManager.cpp" />
+    <ClCompile Include="..\Private\ObjectManager.cpp" />
+    <ClCompile Include="..\Private\Prototype.cpp" />
+    <ClCompile Include="..\Private\PrototypeManager.cpp" />
+    <ClCompile Include="..\Private\Renderer.cpp" />
+    <ClCompile Include="..\Private\SpriteAnimation.cpp" />
+    <ClCompile Include="..\Private\Sprite.cpp" />
+    <ClCompile Include="..\Private\Shader.cpp" />
+    <ClCompile Include="..\Private\Texture.cpp" />
+    <ClCompile Include="..\Private\Timer.cpp" />
+    <ClCompile Include="..\Private\TimerManager.cpp" />
+    <ClCompile Include="..\Private\Transform.cpp" />
+    <ClCompile Include="..\Private\UIObject.cpp" />
+    <ClCompile Include="..\Private\VIBuffer.cpp" />
+    <ClCompile Include="..\Private\VIBufferRect.cpp" />
+    <None Include="..\Bin\ShaderFiles\Engine_Shader_Defines.hlsli" />
+    <None Include="..\Bin\ShaderFiles\Shader_ScreenEffect.hlsli" />
+    <FxCompile Include="..\Bin\ShaderFiles\Shader_VtxTex.hlsl"><ShaderType>Effect</ShaderType><ShaderModel>5.0</ShaderModel><ObjectFileOutput>$(OutDir)ShaderFiles\%(Filename).cso</ObjectFileOutput></FxCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

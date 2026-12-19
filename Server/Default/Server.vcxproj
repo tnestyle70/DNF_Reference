@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{863E6EC5-6679-4880-BF42-90DE05B1C7AE}</ProjectGuid>
+    <RootNamespace>Server</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)..\..\Bin\</OutDir>
+    <OutDir Condition="'$(Configuration)'=='Debug'">$(ProjectDir)..\..\Bin\Debug\</OutDir>
+    <IntDir>$(ProjectDir)..\..\out\Server\$(Configuration)\</IntDir>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)..\..\</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommand>$(TargetPath)</LocalDebuggerCommand>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/utf-8 /bigobj %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>NOMINMAX;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\Public;$(ProjectDir)..\..\Shared\Public;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>Level4</WarningLevel>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>ws2_32.lib;winsqlite3.lib;bcrypt.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Private\CatalogReader.h" />
+    <ClInclude Include="..\Private\PlayerSql.h" />
+    <ClInclude Include="..\Private\SelectService.h" />
+    <ClInclude Include="..\Private\ClientSession.h" />
+    <ClInclude Include="..\Private\Session_Manager.h" />
+    <ClInclude Include="..\Private\InboundQueue.h" />
+    <ClInclude Include="..\Private\ServerPackets.h" />
+    <ClInclude Include="..\Public\Lobby.h" />
+    <ClInclude Include="..\Public\Room_Manager.h" />
+    <ClInclude Include="..\Public\RoomChat.h" />
+    <ClInclude Include="..\Public\Market.h" />
+    <ClInclude Include="..\..\Core\Public\Core_Macro.h" />
+    <ClInclude Include="..\..\Shared\Public\Shared_Defines.h" />
+    <ClInclude Include="..\Public\Server_Defines.h" />
+    <ClInclude Include="..\Public\ServerTypes.h" />
+    <ClInclude Include="..\Public\Catalog.h" />
+    <ClInclude Include="..\Public\PlayerStore.h" />
+    <ClInclude Include="..\Public\World.h" />
+    <ClInclude Include="..\Public\GameRoom.h" />
+    <ClInclude Include="..\Public\MichaelaBrain.h" />
+    <ClInclude Include="..\Private\ParadoxBalance.h" />
+    <ClInclude Include="..\Private\VenusGems.h" />
+    <ClInclude Include="..\Public\Navigation.h" />
+    <ClInclude Include="..\Public\ServerApp.h" />
+    <ClCompile Include="..\Private\Catalog_World.cpp" />
+    <ClCompile Include="..\Private\Catalog_Skills.cpp" />
+    <ClCompile Include="..\Private\CatalogFields.cpp" />
+    <ClCompile Include="..\Private\GameRoom_Tick.cpp" />
+    <ClCompile Include="..\Private\GameRoom_Snapshot.cpp" />
+    <ClCompile Include="..\Private\SelectService.cpp" />
+    <ClCompile Include="..\Private\NetworkClientSession.cpp" />
+    <ClCompile Include="..\Private\Session_Manager.cpp" />
+    <ClCompile Include="..\Private\InboundQueue.cpp" />
+    <ClCompile Include="..\Private\ServerPackets.cpp" />
+    <ClCompile Include="..\Private\ClientSession.cpp" />
+    <ClCompile Include="..\Private\Lobby.cpp" />
+    <ClCompile Include="..\Private\Room_Manager.cpp" />
+    <ClCompile Include="..\Private\RoomChat.cpp" />
+    <ClCompile Include="..\Private\Market.cpp" />
+    <ClCompile Include="..\Private\Market_Trade.cpp" />
+    <ClCompile Include="..\Private\Main.cpp" />
+    <ClCompile Include="..\Private\ServerApp.cpp" />
+    <ClCompile Include="..\Private\Catalog.cpp" />
+    <ClCompile Include="..\Private\PlayerStore.cpp" />
+    <ClCompile Include="..\Private\PlayerStore_Auction.cpp" />
+    <ClCompile Include="..\Private\PlayerStore_Exchange.cpp" />
+    <ClCompile Include="..\Private\World.cpp" />
+    <ClCompile Include="..\Private\GameRoom.cpp" />
+    <ClCompile Include="..\Private\GameRoom_Vanitas.cpp" />
+    <ClCompile Include="..\Private\GameRoom_Harbor.cpp" />
+    <ClCompile Include="..\Private\GameRoom_Combat.cpp" />
+    <ClCompile Include="..\Private\GameRoom_Venus.cpp" />
+    <ClCompile Include="..\Private\GameRoom_Duel.cpp" />
+    <ClCompile Include="..\Private\MichaelaBrain.cpp" />
+    <ClCompile Include="..\Private\Navigation.cpp" />
+    <None Include="Server.cmd" />
+    <None Include="..\..\Data\runtime.json" />
+    <None Include="..\README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\Default\Shared.vcxproj"><Project>{961E5759-AE81-50FF-9ACB-F7A09FACDDD4}</Project></ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

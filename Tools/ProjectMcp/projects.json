@@ -1,0 +1,21 @@
+{
+  "DNF_Reference": {
+    "shaderRoots": [
+      "Engine/Bin/ShaderFiles",
+      "Resource/Shader",
+      "Bin/ShaderFiles"
+    ],
+    "binaryRoots": [],
+    "documents": {
+      "game": "Tool/Documents/game.json",
+      "actions": "Tool/Documents/actionSequences.json",
+      "raid_drafts": "Tool/Documents/raidActions.json",
+      "runtime_game": "Data/runtime.json",
+      "runtime_actions": "Data/actionSequences.json",
+      "effects": "Data/effectCatalog.json",
+      "motions": "Data/actorMotions.json",
+      "cooked_server": "Cooked/Server/Data/runtime.json",
+      "cooked_client": "Cooked/Client/Data/runtime.json"
+    }
+  }
+}

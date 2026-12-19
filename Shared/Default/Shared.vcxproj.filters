@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="00. Defines"><UniqueIdentifier>{C24A6345-836C-5029-8C9E-D7F385E012C0}</UniqueIdentifier></Filter>
+    <Filter Include="01. Network"><UniqueIdentifier>{4AB28FB9-572C-5C0F-ACE6-96D9E7F47BF7}</UniqueIdentifier></Filter>
+    <Filter Include="01. Network\00. Wire"><UniqueIdentifier>{03B4F3D1-9290-5392-A0BF-B7510FA61CB2}</UniqueIdentifier></Filter>
+    <Filter Include="01. Network\01. Receive"><UniqueIdentifier>{7C4525AE-CCA1-5669-A9F3-754BE7C74204}</UniqueIdentifier></Filter>
+    <Filter Include="01. Network\02. Send"><UniqueIdentifier>{015FFD28-E2D0-5809-9249-EF8704F69F1B}</UniqueIdentifier></Filter>
+    <Filter Include="01. Network\03. UDP"><UniqueIdentifier>{87673BBC-E208-5FD7-8394-4CBA7EE8FC53}</UniqueIdentifier></Filter>
+    <Filter Include="02. Messages"><UniqueIdentifier>{4B6870F0-3BED-5053-84DE-F763133C5F29}</UniqueIdentifier></Filter>
+    <Filter Include="02. Messages\00. Lobby"><UniqueIdentifier>{75398696-525F-5B1A-ACE5-EF79E0AE4E41}</UniqueIdentifier></Filter>
+    <Filter Include="02. Messages\01. Room"><UniqueIdentifier>{E2CA0FD7-20A1-5CE1-96F5-24D538D96BC4}</UniqueIdentifier></Filter>
+    <Filter Include="02. Messages\02. State"><UniqueIdentifier>{D4FF3D25-4335-5ACF-93E4-6A906E5209A6}</UniqueIdentifier></Filter>
+    <Filter Include="02. Messages\03. Save"><UniqueIdentifier>{90FC5CE1-08E0-5A5F-9E68-E302D8D358C0}</UniqueIdentifier></Filter>
+    <Filter Include="02. Messages\04. Market"><UniqueIdentifier>{D6211590-4D7E-58C3-AEE7-6F57411D3A89}</UniqueIdentifier></Filter>
+    <Filter Include="03. GameData"><UniqueIdentifier>{CA8354FA-A82C-444B-90DE-61C5C9B454CB}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\Core\Public\Core_Macro.h"><Filter>00. Defines</Filter></ClInclude>
+    <ClInclude Include="..\Public\Shared_Defines.h"><Filter>00. Defines</Filter></ClInclude>
+    <ClInclude Include="..\Public\PacketMessages.h"><Filter>01. Network</Filter></ClInclude>
+    <ClInclude Include="..\Public\PacketHeader.h"><Filter>01. Network\00. Wire</Filter></ClInclude>
+    <ClInclude Include="..\Public\PacketType.h"><Filter>01. Network\00. Wire</Filter></ClInclude>
+    <ClInclude Include="..\Private\PacketWire.h"><Filter>01. Network\00. Wire</Filter></ClInclude>
+    <ClInclude Include="..\Public\PacketReader.h"><Filter>01. Network\01. Receive</Filter></ClInclude>
+    <ClInclude Include="..\Public\PacketStreamParser.h"><Filter>01. Network\01. Receive</Filter></ClInclude>
+    <ClInclude Include="..\Private\PacketEncoder.h"><Filter>01. Network\02. Send</Filter></ClInclude>
+    <ClInclude Include="..\Public\PacketWriter.h"><Filter>01. Network\02. Send</Filter></ClInclude>
+    <ClInclude Include="..\Public\DatagramMessages.h"><Filter>01. Network\03. UDP</Filter></ClInclude>
+    <ClInclude Include="..\Private\MessageFields.h"><Filter>02. Messages</Filter></ClInclude>
+    <ClInclude Include="..\Public\LobbyMessages.h"><Filter>02. Messages\00. Lobby</Filter></ClInclude>
+    <ClInclude Include="..\Public\RoomMessages.h"><Filter>02. Messages\01. Room</Filter></ClInclude>
+    <ClInclude Include="..\Public\ChatCommand.h"><Filter>02. Messages\01. Room</Filter></ClInclude>
+    <ClInclude Include="..\Public\StateMessages.h"><Filter>02. Messages\02. State</Filter></ClInclude>
+    <ClInclude Include="..\Public\VenusAreas.h"><Filter>02. Messages\02. State</Filter></ClInclude>
+    <ClInclude Include="..\Public\ParadoxAreas.h"><Filter>02. Messages\02. State</Filter></ClInclude>
+    <ClInclude Include="..\Public\HarborAreas.h"><Filter>02. Messages\02. State</Filter></ClInclude>
+    <ClInclude Include="..\Public\CharacterStats.h"><Filter>02. Messages\02. State</Filter></ClInclude>
+    <ClInclude Include="..\Public\SaveMessages.h"><Filter>02. Messages\03. Save</Filter></ClInclude>
+    <ClInclude Include="..\Public\MarketMessages.h"><Filter>02. Messages\04. Market</Filter></ClInclude>
+    <ClInclude Include="..\Public\DuelFrames.h"><Filter>03. GameData</Filter></ClInclude>
+    <ClInclude Include="..\Public\MapData.h"><Filter>03. GameData</Filter></ClInclude>
+    <ClInclude Include="..\Public\TradeFee.h"><Filter>03. GameData</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Private\PacketMessages.cpp"><Filter>01. Network</Filter></ClCompile>
+    <ClCompile Include="..\Private\PacketWire.cpp"><Filter>01. Network\00. Wire</Filter></ClCompile>
+    <ClCompile Include="..\Private\PacketReader.cpp"><Filter>01. Network\01. Receive</Filter></ClCompile>
+    <ClCompile Include="..\Private\PacketStreamParser.cpp"><Filter>01. Network\01. Receive</Filter></ClCompile>
+    <ClCompile Include="..\Private\PacketWriter.cpp"><Filter>01. Network\02. Send</Filter></ClCompile>
+    <ClCompile Include="..\Private\DatagramMessages.cpp"><Filter>01. Network\03. UDP</Filter></ClCompile>
+    <ClCompile Include="..\Private\LobbyMessages.cpp"><Filter>02. Messages\00. Lobby</Filter></ClCompile>
+    <ClCompile Include="..\Private\RoomMessages.cpp"><Filter>02. Messages\01. Room</Filter></ClCompile>
+    <ClCompile Include="..\Private\StateMessages.cpp"><Filter>02. Messages\02. State</Filter></ClCompile>
+    <ClCompile Include="..\Private\CharacterStats.cpp"><Filter>02. Messages\02. State</Filter></ClCompile>
+    <ClCompile Include="..\Private\SaveMessages.cpp"><Filter>02. Messages\03. Save</Filter></ClCompile>
+    <ClCompile Include="..\Private\MarketMessages.cpp"><Filter>02. Messages\04. Market</Filter></ClCompile>
+    <ClCompile Include="..\Private\DuelFrames.cpp"><Filter>03. GameData</Filter></ClCompile>
+    <ClCompile Include="..\Private\MapData.cpp"><Filter>03. GameData</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Contract.md"><Filter>01. Network</Filter></None>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Public" />
+    <Filter Include="Private" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\Cook.h"><Filter>Public</Filter></ClInclude>
+    <ClCompile Include="..\Private\CookMain.cpp"><Filter>Private</Filter></ClCompile>
+    <ClCompile Include="..\Private\Document.cpp"><Filter>Private</Filter></ClCompile>
+    <ClCompile Include="..\Private\Publish.cpp"><Filter>Private</Filter></ClCompile>
+    <ClCompile Include="..\Private\StudioStore.cpp"><Filter>Private</Filter></ClCompile>
+    <ClCompile Include="..\Private\Catalog.cpp"><Filter>Private</Filter></ClCompile>
+    <ClCompile Include="..\Private\EffectCatalog.cpp"><Filter>Private</Filter></ClCompile>
+    <ClCompile Include="..\Private\ActionSequences.cpp"><Filter>Private</Filter></ClCompile>
+    <ClCompile Include="..\Private\Package.cpp"><Filter>Private</Filter></ClCompile>
+    <ClCompile Include="..\Private\ParadoxStages.cpp"><Filter>Private</Filter></ClCompile>
+    <ClCompile Include="..\Private\VenusPatterns.cpp"><Filter>Private</Filter></ClCompile>
+    <ClCompile Include="..\Private\RaidPatterns.cpp"><Filter>Private</Filter></ClCompile>
+    <ClCompile Include="..\Private\VerifyResourceSources.cpp"><Filter>Private</Filter></ClCompile>
+    <ClCompile Include="..\Private\AddSkillActions.cpp"><Filter>Private</Filter></ClCompile>
+    <ClCompile Include="..\Private\ReviewSkillFrames.cpp"><Filter>Private</Filter></ClCompile>
+  </ItemGroup>
+</Project>

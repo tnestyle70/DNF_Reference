@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="00. Main"><UniqueIdentifier>{06583EC4-6ABE-5298-8E8C-7FAA768F48D6}</UniqueIdentifier></Filter>
+    <Filter Include="01. Network"><UniqueIdentifier>{09D13FA7-76C6-5DBA-9359-20DAA03016E6}</UniqueIdentifier></Filter>
+    <Filter Include="01. Network\00. Socket"><UniqueIdentifier>{71947315-02E6-536A-9B29-47CE9244135E}</UniqueIdentifier></Filter>
+    <Filter Include="01. Network\01. Receive"><UniqueIdentifier>{B264D94C-52F7-5F4E-8EE9-8C6D3BA7211D}</UniqueIdentifier></Filter>
+    <Filter Include="01. Network\02. Send"><UniqueIdentifier>{256FC178-4F66-5A6E-8904-52376F3172E9}</UniqueIdentifier></Filter>
+    <Filter Include="02. Lobby"><UniqueIdentifier>{92FA03C5-3BD2-5DF6-8D59-141E3866C249}</UniqueIdentifier></Filter>
+    <Filter Include="03. Room"><UniqueIdentifier>{457F5188-01C5-5157-854B-59E5E6619367}</UniqueIdentifier></Filter>
+    <Filter Include="03. Room\00. World"><UniqueIdentifier>{67C29B3A-B569-5C38-9E00-1058D1B4ADE7}</UniqueIdentifier></Filter>
+    <Filter Include="03. Room\01. Match"><UniqueIdentifier>{4BA5D5CA-EE7E-5771-8C07-74A88F0D0E69}</UniqueIdentifier></Filter>
+    <Filter Include="03. Room\02. GameRoom"><UniqueIdentifier>{0B1B3182-99FE-5A79-A0B4-D2AE9EAB90DA}</UniqueIdentifier></Filter>
+    <Filter Include="03. Room\03. Snapshot"><UniqueIdentifier>{16319F34-48C9-56DF-AA9E-BA46E4610E19}</UniqueIdentifier></Filter>
+    <Filter Include="03. Room\04. Chat"><UniqueIdentifier>{01E94D67-41D4-55A6-9AA9-A1C3E1C9BBD4}</UniqueIdentifier></Filter>
+    <Filter Include="04. Navigation"><UniqueIdentifier>{17903B31-AA56-5F9B-AA0F-10546A267017}</UniqueIdentifier></Filter>
+    <Filter Include="05. Combat"><UniqueIdentifier>{C43CB9CA-5E6B-50AD-8DD9-D1C21127BAF1}</UniqueIdentifier></Filter>
+    <Filter Include="05. Combat\00. Dungeon"><UniqueIdentifier>{962E64D1-3F39-55F1-A26C-2C2FD15EAB86}</UniqueIdentifier></Filter>
+    <Filter Include="05. Combat\01. Duel"><UniqueIdentifier>{71EDD0F0-0EEF-596B-B78C-5553BC4ABB0B}</UniqueIdentifier></Filter>
+    <Filter Include="06. AI"><UniqueIdentifier>{A8A97204-EE92-5048-B8D8-5D12C2CBF01B}</UniqueIdentifier></Filter>
+    <Filter Include="07. Market"><UniqueIdentifier>{482436E2-A2D3-5F2F-A5BC-6DA73DF75200}</UniqueIdentifier></Filter>
+    <Filter Include="08. GameData"><UniqueIdentifier>{0FBA9BA0-0D13-5E9C-8DCC-9683B8E27543}</UniqueIdentifier></Filter>
+    <Filter Include="09. Db"><UniqueIdentifier>{DC1A6134-7643-5B27-989F-A62E2FE5D6B5}</UniqueIdentifier></Filter>
+    <Filter Include="99. Defines"><UniqueIdentifier>{20C11CD3-1B45-5A1A-B336-B8D2BC0E1465}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\ServerApp.h"><Filter>00. Main</Filter></ClInclude>
+    <ClInclude Include="..\Private\ClientSession.h"><Filter>01. Network\00. Socket</Filter></ClInclude>
+    <ClInclude Include="..\Private\SelectService.h"><Filter>01. Network\00. Socket</Filter></ClInclude>
+    <ClInclude Include="..\Private\Session_Manager.h"><Filter>01. Network\00. Socket</Filter></ClInclude>
+    <ClInclude Include="..\Private\InboundQueue.h"><Filter>01. Network\01. Receive</Filter></ClInclude>
+    <ClInclude Include="..\Private\ServerPackets.h"><Filter>01. Network\02. Send</Filter></ClInclude>
+    <ClInclude Include="..\Public\Lobby.h"><Filter>02. Lobby</Filter></ClInclude>
+    <ClInclude Include="..\Public\ServerTypes.h"><Filter>03. Room\00. World</Filter></ClInclude>
+    <ClInclude Include="..\Public\World.h"><Filter>03. Room\00. World</Filter></ClInclude>
+    <ClInclude Include="..\Public\Room_Manager.h"><Filter>03. Room\01. Match</Filter></ClInclude>
+    <ClInclude Include="..\Public\GameRoom.h"><Filter>03. Room\02. GameRoom</Filter></ClInclude>
+    <ClInclude Include="..\Public\RoomChat.h"><Filter>03. Room\04. Chat</Filter></ClInclude>
+    <ClInclude Include="..\Public\Navigation.h"><Filter>04. Navigation</Filter></ClInclude>
+    <ClInclude Include="..\Public\MichaelaBrain.h"><Filter>06. AI</Filter></ClInclude>
+    <ClInclude Include="..\Private\ParadoxBalance.h"><Filter>06. AI</Filter></ClInclude>
+    <ClInclude Include="..\Private\VenusGems.h"><Filter>06. AI</Filter></ClInclude>
+    <ClInclude Include="..\Public\Market.h"><Filter>07. Market</Filter></ClInclude>
+    <ClInclude Include="..\Public\Catalog.h"><Filter>08. GameData</Filter></ClInclude>
+    <ClInclude Include="..\Private\CatalogReader.h"><Filter>08. GameData</Filter></ClInclude>
+    <ClInclude Include="..\Private\PlayerSql.h"><Filter>09. Db</Filter></ClInclude>
+    <ClInclude Include="..\Public\PlayerStore.h"><Filter>09. Db</Filter></ClInclude>
+    <ClInclude Include="..\..\Core\Public\Core_Macro.h"><Filter>99. Defines</Filter></ClInclude>
+    <ClInclude Include="..\Public\Server_Defines.h"><Filter>99. Defines</Filter></ClInclude>
+    <ClInclude Include="..\..\Shared\Public\Shared_Defines.h"><Filter>99. Defines</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Private\Main.cpp"><Filter>00. Main</Filter></ClCompile>
+    <ClCompile Include="..\Private\ServerApp.cpp"><Filter>00. Main</Filter></ClCompile>
+    <ClCompile Include="..\Private\NetworkClientSession.cpp"><Filter>01. Network\00. Socket</Filter></ClCompile>
+    <ClCompile Include="..\Private\SelectService.cpp"><Filter>01. Network\00. Socket</Filter></ClCompile>
+    <ClCompile Include="..\Private\Session_Manager.cpp"><Filter>01. Network\00. Socket</Filter></ClCompile>
+    <ClCompile Include="..\Private\InboundQueue.cpp"><Filter>01. Network\01. Receive</Filter></ClCompile>
+    <ClCompile Include="..\Private\ClientSession.cpp"><Filter>01. Network\02. Send</Filter></ClCompile>
+    <ClCompile Include="..\Private\ServerPackets.cpp"><Filter>01. Network\02. Send</Filter></ClCompile>
+    <ClCompile Include="..\Private\Lobby.cpp"><Filter>02. Lobby</Filter></ClCompile>
+    <ClCompile Include="..\Private\World.cpp"><Filter>03. Room\00. World</Filter></ClCompile>
+    <ClCompile Include="..\Private\Room_Manager.cpp"><Filter>03. Room\01. Match</Filter></ClCompile>
+    <ClCompile Include="..\Private\GameRoom.cpp"><Filter>03. Room\02. GameRoom</Filter></ClCompile>
+    <ClCompile Include="..\Private\GameRoom_Vanitas.cpp"><Filter>03. Room\02. GameRoom</Filter></ClCompile>
+    <ClCompile Include="..\Private\GameRoom_Harbor.cpp"><Filter>03. Room\02. GameRoom</Filter></ClCompile>
+    <ClCompile Include="..\Private\GameRoom_Tick.cpp"><Filter>03. Room\02. GameRoom</Filter></ClCompile>
+    <ClCompile Include="..\Private\GameRoom_Snapshot.cpp"><Filter>03. Room\03. Snapshot</Filter></ClCompile>
+    <ClCompile Include="..\Private\RoomChat.cpp"><Filter>03. Room\04. Chat</Filter></ClCompile>
+    <ClCompile Include="..\Private\Navigation.cpp"><Filter>04. Navigation</Filter></ClCompile>
+    <ClCompile Include="..\Private\GameRoom_Combat.cpp"><Filter>05. Combat\00. Dungeon</Filter></ClCompile>
+    <ClCompile Include="..\Private\GameRoom_Venus.cpp"><Filter>05. Combat\00. Dungeon</Filter></ClCompile>
+    <ClCompile Include="..\Private\GameRoom_Duel.cpp"><Filter>05. Combat\01. Duel</Filter></ClCompile>
+    <ClCompile Include="..\Private\MichaelaBrain.cpp"><Filter>06. AI</Filter></ClCompile>
+    <ClCompile Include="..\Private\Market.cpp"><Filter>07. Market</Filter></ClCompile>
+    <ClCompile Include="..\Private\Market_Trade.cpp"><Filter>07. Market</Filter></ClCompile>
+    <ClCompile Include="..\Private\Catalog.cpp"><Filter>08. GameData</Filter></ClCompile>
+    <ClCompile Include="..\Private\CatalogFields.cpp"><Filter>08. GameData</Filter></ClCompile>
+    <ClCompile Include="..\Private\Catalog_Skills.cpp"><Filter>08. GameData</Filter></ClCompile>
+    <ClCompile Include="..\Private\Catalog_World.cpp"><Filter>08. GameData</Filter></ClCompile>
+    <ClCompile Include="..\Private\PlayerStore.cpp"><Filter>09. Db</Filter></ClCompile>
+    <ClCompile Include="..\Private\PlayerStore_Auction.cpp"><Filter>09. Db</Filter></ClCompile>
+    <ClCompile Include="..\Private\PlayerStore_Exchange.cpp"><Filter>09. Db</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\README.md"><Filter>00. Main</Filter></None>
+    <None Include="Server.cmd"><Filter>00. Main</Filter></None>
+    <None Include="..\..\Data\runtime.json"><Filter>08. GameData</Filter></None>
+  </ItemGroup>
+</Project>

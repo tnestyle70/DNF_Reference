@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{2556DB49-6010-4728-8CAD-19CDB3BDA605}</ProjectGuid><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <DnfRoot>$(MSBuildThisFileDirectory)..\..\</DnfRoot>
+    <OutDir>$(DnfRoot)Build\Bin\$(Configuration)\</OutDir>
+    <IntDir>$(DnfRoot)Build\Obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <InstallDir>$(DnfRoot)Bin\</InstallDir>
+    <InstallDir Condition="'$(Configuration)'=='Debug'">$(DnfRoot)Bin\Debug\</InstallDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard><ConformanceMode>true</ConformanceMode>
+      <PreprocessorDefinitions>NOMINMAX;_SILENCE_CXX20_U8PATH_DEPRECATION_WARNING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization Condition="'$(Configuration)'=='Release'">MaxSpeed</Optimization>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/utf-8 /MP4 /bigobj %(AdditionalOptions)</AdditionalOptions><WarningLevel>Level4</WarningLevel>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\Public;$(DnfRoot)External;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link><SubSystem>Console</SubSystem><AdditionalDependencies>bcrypt.lib;ole32.lib;winsqlite3.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\Cook.h" />
+    <ClCompile Include="..\Private\CookMain.cpp" />
+    <ClCompile Include="..\Private\Document.cpp" />
+    <ClCompile Include="..\Private\Publish.cpp" />
+    <ClCompile Include="..\Private\StudioStore.cpp" />
+    <ClCompile Include="..\Private\Catalog.cpp" />
+    <ClCompile Include="..\Private\EffectCatalog.cpp" />
+    <ClCompile Include="..\Private\ActionSequences.cpp" />
+    <ClCompile Include="..\Private\Package.cpp" />
+    <ClCompile Include="..\Private\ParadoxStages.cpp" />
+    <ClCompile Include="..\Private\VenusPatterns.cpp" />
+    <ClCompile Include="..\Private\RaidPatterns.cpp" />
+    <ClCompile Include="..\Private\VerifyResourceSources.cpp" />
+    <ClCompile Include="..\Private\AddSkillActions.cpp" />
+    <ClCompile Include="..\Private\ReviewSkillFrames.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="InstallCook" AfterTargets="Build">
+    <MakeDir Directories="$(InstallDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(InstallDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

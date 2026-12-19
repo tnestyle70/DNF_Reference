@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{1CE2AB84-74AE-4E0F-B844-C2CCD704BA11}</ProjectGuid>
+    <RootNamespace>DnfStudio</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType><PlatformToolset>v145</PlatformToolset><CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup><TargetName>ClientEditor</TargetName><OutDir>$(ProjectDir)..\..\Bin\</OutDir><OutDir Condition="'$(Configuration)'=='Debug'">$(ProjectDir)..\..\Bin\Debug\</OutDir><IntDir>$(ProjectDir)..\..\out\ClientEditor\$(Configuration)\</IntDir></PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile><LanguageStandard>stdcpp20</LanguageStandard><AdditionalOptions>/utf-8 /bigobj %(AdditionalOptions)</AdditionalOptions><MultiProcessorCompilation>true</MultiProcessorCompilation><PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalIncludeDirectories>$(ProjectDir)..\Public;$(ProjectDir)..\..\Core\Public;$(ProjectDir)..\..\Engine\Public;$(ProjectDir)..\..\Shared\Public;$(ProjectDir)..\..\Shared;$(ProjectDir)..\..\Tool\Studio\External\imgui;$(ProjectDir)..\..\Tool\Studio\External\imgui\backends;$(ProjectDir)..\..\Client\Public;$(ProjectDir)..\..\Client\Private;$(ProjectDir)..\..\Server\Public;$(ProjectDir)..\..\Server\Private;$(ProjectDir)..\..\External\nlohmann;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+    <Link><SubSystem>Windows</SubSystem><AdditionalDependencies>$(ProjectDir)..\..\Build\Bin\$(Configuration)\ClientRuntime.lib;d3d11.lib;dxgi.lib;d3dcompiler.lib;dwmapi.lib;imm32.lib;bcrypt.lib;windowscodecs.lib;winmm.lib;ole32.lib;shell32.lib;ws2_32.lib;shlwapi.lib;winsqlite3.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\ClientEditor.h" />
+    <ClCompile Include="..\Private\Composition.cpp" />
+    <ClCompile Include="EditorMain.cpp" />
+    <ClInclude Include="..\Public\RaidDisplay.h" />
+    <ClCompile Include="..\Private\ClientEditor.cpp" />
+    <ClInclude Include="..\Public\Studio_Defines.h" />
+    <ClInclude Include="..\Public\StudioMain.h" />
+    <ClCompile Include="..\Private\StudioMain.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\EditorCommands.h" />
+    <ClInclude Include="..\Public\EditorLevels.h" />
+    <ClCompile Include="..\Private\EditorLevels.cpp" />
+    <ClInclude Include="..\Public\EditorSession.h" />
+    <ClCompile Include="..\Private\EditorSession.cpp" />
+    <ClCompile Include="..\Private\EditorSession_Town.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Private\DeveloperTools.cpp" />
+    <ClInclude Include="..\Public\ToolWindows.h" />
+    <ClCompile Include="..\Private\ToolWindows.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\Studio.h" />
+    <ClCompile Include="..\Private\Studio.cpp" />
+    <ClCompile Include="..\Private\Content.cpp" />
+    <ClInclude Include="..\Public\ItemWorkbench.h" />
+    <ClCompile Include="..\Private\ItemWorkbench.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\MapTool.h" />
+    <ClCompile Include="..\Private\MapTool.cpp" />
+    <ClInclude Include="..\Public\MapGrid.h" />
+    <ClCompile Include="..\Private\MapGrid.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\Resources.h" />
+    <ClInclude Include="..\Public\SequenceAudio.h" />
+    <ClInclude Include="..\Public\EffectShowcase.h" />
+    <ClCompile Include="..\Private\Resources.cpp" />
+    <ClCompile Include="..\Private\SequenceAudio.cpp" />
+    <ClCompile Include="..\Private\EffectSettings.cpp" />
+    <ClCompile Include="..\Private\EffectShowcase.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\Composition.h" />
+    <ClInclude Include="..\Public\CompositionWorkbenchTypes.h" />
+    <ClInclude Include="..\Public\Sequence.h" />
+    <ClCompile Include="..\Private\Sequence.cpp" />
+    <ClInclude Include="..\Public\WorkbenchMovies.h" />
+    <ClCompile Include="..\Private\WorkbenchMovies.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\RaidActions.h" />
+    <ClCompile Include="..\Private\RaidActions.cpp" />
+    <ClInclude Include="..\Public\RaidResources.h" />
+    <ClCompile Include="..\Private\RaidResources.cpp" />
+    <ClCompile Include="..\Private\RaidDisplay.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\ClientPreview.h" />
+    <ClInclude Include="..\Public\FieldPreview.h" />
+    <ClCompile Include="..\Private\ClientPreview.cpp" />
+    <ClCompile Include="..\Private\FieldPreview.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\Profiler.h" />
+    <ClCompile Include="..\Private\Profiler.cpp" />
+    <ClCompile Include="..\Private\ProfilerPanel.cpp" />
+    <ClCompile Include="..\Private\EditorCheck.cpp" />
+    <ClCompile Include="..\Private\StudioCheck.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\Core\Public\EffectStyle.h" />
+    <ClInclude Include="..\..\Core\Public\ToolLayout.h" />
+    <ClCompile Include="..\..\Tool\Studio\External/imgui/imgui.cpp" />
+    <ClCompile Include="..\..\Tool\Studio\External/imgui/imgui_draw.cpp" />
+    <ClCompile Include="..\..\Tool\Studio\External/imgui/imgui_tables.cpp" />
+    <ClCompile Include="..\..\Tool\Studio\External/imgui/imgui_widgets.cpp" />
+    <ClCompile Include="..\..\Tool\Studio\External/imgui/backends/imgui_impl_win32.cpp" />
+    <ClCompile Include="..\..\Tool\Studio\External/imgui/backends/imgui_impl_dx11.cpp" />
+    <ClInclude Include="..\..\Core\Public\Core_Macro.h" />
+    <ClInclude Include="..\..\Shared\Public\Shared_Defines.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\Server\Private\Catalog.cpp" />
+    <ClCompile Include="..\..\Server\Private\Catalog_Skills.cpp" />
+    <ClCompile Include="..\..\Server\Private\Catalog_World.cpp" />
+    <ClCompile Include="..\..\Server\Private\CatalogFields.cpp" />
+    <ClCompile Include="..\..\Server\Private\GameRoom.cpp" />
+    <ClCompile Include="..\..\Server\Private\GameRoom_Vanitas.cpp" />
+    <ClCompile Include="..\..\Server\Private\GameRoom_Harbor.cpp" />
+    <ClCompile Include="..\..\Server\Private\GameRoom_Combat.cpp" />
+    <ClCompile Include="..\..\Server\Private\GameRoom_Venus.cpp" />
+    <ClCompile Include="..\..\Server\Private\GameRoom_Snapshot.cpp" />
+    <ClCompile Include="..\..\Server\Private\GameRoom_Tick.cpp" />
+    <ClCompile Include="..\..\Server\Private\GameRoom_Duel.cpp" />
+    <ClCompile Include="..\..\Server\Private\Lobby.cpp" />
+    <ClCompile Include="..\..\Server\Private\MichaelaBrain.cpp" />
+    <ClCompile Include="..\..\Server\Private\Navigation.cpp" />
+    <ClCompile Include="..\..\Server\Private\PlayerStore.cpp" />
+    <ClCompile Include="..\..\Server\Private\PlayerStore_Auction.cpp" />
+    <ClCompile Include="..\..\Server\Private\PlayerStore_Exchange.cpp" />
+    <ClCompile Include="..\..\Server\Private\Room_Manager.cpp" />
+    <ClCompile Include="..\..\Server\Private\RoomChat.cpp" />
+    <ClCompile Include="..\..\Server\Private\Market.cpp" />
+    <ClCompile Include="..\..\Server\Private\Market_Trade.cpp" />
+    <ClCompile Include="..\..\Server\Private\ServerPackets.cpp" />
+    <ClCompile Include="..\..\Server\Private\World.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Tool\Default\Cook.vcxproj">
+      <Project>{2556DB49-6010-4728-8CAD-19CDB3BDA605}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Client\Default\Client.vcxproj">
+      <Project>{161E5668-57E3-58EB-8931-C0A209AB9705}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Shared\Default\Shared.vcxproj"><Project>{961E5759-AE81-50FF-9ACB-F7A09FACDDD4}</Project></ProjectReference>
+    <ProjectReference Include="..\..\Engine\Default\Engine.vcxproj"><Project>{F2775181-BCFD-50CC-ACFD-994999F259C8}</Project></ProjectReference>
+  </ItemGroup>
+  <Target Name="InstallEditorEngine" AfterTargets="Build">
+    <Copy SourceFiles="$(ProjectDir)..\..\Build\Bin\$(Configuration)\Engine.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <MakeDir Directories="$(OutDir)ShaderFiles" />
+    <Copy SourceFiles="$(ProjectDir)..\..\Build\Bin\$(Configuration)\ShaderFiles\Shader_VtxTex.cso" DestinationFolder="$(OutDir)ShaderFiles" SkipUnchangedFiles="true" />
+  </Target>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations><Platform Name="x64" /></Configurations>
+  <Project Path="Chat/Default/Chat.vcxproj" Id="f7424d14-0011-440c-94e0-c656eeb33b9e" />
+  <Project Path="Client/Default/Client.vcxproj" Id="161e5668-57e3-58eb-8931-c0a209ab9705" />
+  <Project Path="ClientEditor/Default/ClientEditor.vcxproj" Id="1ce2ab84-74ae-4e0f-b844-c2ccd704ba11" />
+  <Project Path="Server/Default/Server.vcxproj" Id="863e6ec5-6679-4880-bf42-90de05b1c7ae" />
+  <Project Path="Launcher/Launcher.vcxproj" Id="44b85c34-036b-4073-8dda-f935a38727a9" />
+  <Project Path="Shared/Default/Shared.vcxproj" Id="961e5759-ae81-50ff-9acb-f7a09facddd4" />
+  <Project Path="Engine/Default/Engine.vcxproj" Id="f2775181-bcfd-50cc-acfd-994999f259c8" />
+  <Project Path="Tool/Default/Cook.vcxproj" Id="2556db49-6010-4728-8cad-19cdb3bda605" />
+</Solution>

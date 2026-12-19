@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{961E5759-AE81-50FF-9ACB-F7A09FACDDD4}</ProjectGuid>
+    <RootNamespace>Shared</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)..\..\Build\Bin\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)..\..\Build\Intermediate\$(ProjectName)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/utf-8 /bigobj %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\Public;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>Level4</WarningLevel>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Private\PacketEncoder.h" />
+    <ClInclude Include="..\Public\MapData.h" />
+    <ClInclude Include="..\..\Core\Public\Core_Macro.h" />
+    <ClInclude Include="..\Private\MessageFields.h" />
+    <ClInclude Include="..\Private\PacketWire.h" />
+    <ClInclude Include="..\Public\DatagramMessages.h" />
+    <ClInclude Include="..\Public\LobbyMessages.h" />
+    <ClInclude Include="..\Public\MarketMessages.h" />
+    <ClInclude Include="..\Public\TradeFee.h" />
+    <ClInclude Include="..\Public\PacketHeader.h" />
+    <ClInclude Include="..\Public\PacketMessages.h" />
+    <ClInclude Include="..\Public\PacketReader.h" />
+    <ClInclude Include="..\Public\PacketStreamParser.h" />
+    <ClInclude Include="..\Public\PacketType.h" />
+    <ClInclude Include="..\Public\PacketWriter.h" />
+    <ClInclude Include="..\Public\RoomMessages.h" />
+    <ClInclude Include="..\Public\ChatCommand.h" />
+    <ClInclude Include="..\Public\SaveMessages.h" />
+    <ClInclude Include="..\Public\Shared_Defines.h" />
+    <ClInclude Include="..\Public\StateMessages.h" />
+    <ClInclude Include="..\Public\VenusAreas.h" />
+    <ClInclude Include="..\Public\ParadoxAreas.h" />
+    <ClInclude Include="..\Public\HarborAreas.h" />
+    <ClInclude Include="..\Public\CharacterStats.h" />
+    <ClInclude Include="..\Public\DuelFrames.h" />
+    <ClCompile Include="..\Private\MapData.cpp" />
+    <ClCompile Include="..\Private\DatagramMessages.cpp" />
+    <ClCompile Include="..\Private\LobbyMessages.cpp" />
+    <ClCompile Include="..\Private\MarketMessages.cpp" />
+    <ClCompile Include="..\Private\PacketMessages.cpp" />
+    <ClCompile Include="..\Private\PacketReader.cpp" />
+    <ClCompile Include="..\Private\PacketStreamParser.cpp" />
+    <ClCompile Include="..\Private\PacketWire.cpp" />
+    <ClCompile Include="..\Private\PacketWriter.cpp" />
+    <ClCompile Include="..\Private\RoomMessages.cpp" />
+    <ClCompile Include="..\Private\SaveMessages.cpp" />
+    <ClCompile Include="..\Private\StateMessages.cpp" />
+    <ClCompile Include="..\Private\CharacterStats.cpp" />
+    <ClCompile Include="..\Private\DuelFrames.cpp" />
+    <None Include="..\Contract.md" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

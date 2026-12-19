@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Chat"><UniqueIdentifier>{57CDD283-B867-4328-9471-3BA119AF8B53}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\ChatLink.h"><Filter>Chat</Filter></ClInclude>
+    <ClInclude Include="..\Private\Chat_Defines.h"><Filter>Chat</Filter></ClInclude>
+    <ClInclude Include="..\..\Core\Public\UIFont.h"><Filter>Chat</Filter></ClInclude>
+    <ClCompile Include="..\Private\ChatMain.cpp"><Filter>Chat</Filter></ClCompile>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{161E5668-57E3-58EB-8931-C0A209AB9705}</ProjectGuid><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v145</PlatformToolset><CharacterSet>Unicode</CharacterSet><UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries><UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <DnfRoot>$(MSBuildThisFileDirectory)..\..\</DnfRoot>
+    <OutDir>$(DnfRoot)Build\Bin\$(Configuration)\</OutDir>
+    <IntDir>$(DnfRoot)Build\Obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <Fx11IncludeRoot Condition="'$(Fx11IncludeRoot)'==''">$(DnfRoot)External\Fx11\Include</Fx11IncludeRoot>
+    <Fx11LibRoot Condition="'$(Fx11LibRoot)'==''">$(DnfRoot)External\Fx11\Lib\x64</Fx11LibRoot>
+    <JsonIncludeRoot Condition="'$(JsonIncludeRoot)'==''">$(DnfRoot)External\nlohmann</JsonIncludeRoot>
+    <TargetName>Client</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard><ConformanceMode>true</ConformanceMode>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions><WarningLevel>Level4</WarningLevel><MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\Public;$(DnfRoot)Core\Public;$(DnfRoot)Engine\Public;$(DnfRoot)Shared\Public;$(JsonIncludeRoot);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;UNICODE;_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link><SubSystem>Windows</SubSystem><AdditionalDependencies>shlwapi.lib;shell32.lib;user32.lib;ole32.lib;ws2_32.lib;imm32.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Private\CharacterSelection.cpp" />
+    <ClCompile Include="..\Private\VenusReward.cpp" />
+    <ClCompile Include="..\Private\DuelPresentation.cpp" />
+    <ClCompile Include="..\Private\PlayerJob.cpp" />
+    <ClCompile Include="WinMain.cpp" />
+    <ClInclude Include="..\Public\ClientTool.h" />
+    <ClInclude Include="..\Public\GameSession.h" />
+    <ClCompile Include="..\Private\GameSession.cpp" />
+    <ClCompile Include="Client.cpp" />
+    <ClInclude Include="..\Public\ClientSettings.h" />
+    <ClCompile Include="..\Private\ClientSettings.cpp" />
+    <ClInclude Include="..\Public\SettingsPanel.h" />
+    <ClCompile Include="..\Private\SettingsPanel.cpp" />
+    <ClInclude Include="..\Public\MainApp.h" />
+    <ClCompile Include="..\Private\MainApp.cpp" />
+    <ClInclude Include="..\Public\SceneAudio.h" />
+    <ClCompile Include="..\Private\SceneAudio.cpp" />
+    <ClInclude Include="..\Public\LevelLoading.h" />
+    <ClCompile Include="..\Private\LevelLoading.cpp" />
+    <ClInclude Include="..\Public\Loader.h" />
+    <ClCompile Include="..\Private\Loader.cpp" />
+    <ClInclude Include="..\Public\LevelLobby.h" />
+    <ClCompile Include="..\Private\LevelLobby.cpp" />
+    <ClInclude Include="..\Public\LevelCharacterSelect.h" />
+    <ClCompile Include="..\Private\LevelCharacterSelect.cpp" />
+    <ClInclude Include="..\Public\LevelCreationMovie.h" />
+    <ClCompile Include="..\Private\LevelCreationMovie.cpp" />
+    <ClInclude Include="..\Public\SpriteAsset.h" />
+    <ClCompile Include="..\Private\SpriteAsset.cpp" />
+    <ClInclude Include="..\Public\LevelWorld.h" />
+    <ClCompile Include="..\Private\LevelWorld.cpp" />
+    <ClCompile Include="..\Private\LevelWorld_Windows.cpp" />
+    <ClInclude Include="..\Public\LevelVillage.h" />
+    <ClCompile Include="..\Private\LevelVillage.cpp" />
+    <ClCompile Include="..\Private\LevelVillage_Venus.cpp" />
+    <ClCompile Include="..\Private\CombatHUD.cpp" />
+    <ClCompile Include="..\Private\CombatInput.cpp" />
+    <ClCompile Include="..\Private\CombatRoute.cpp" />
+    <ClInclude Include="..\Public\LevelCombat.h" />
+    <ClCompile Include="..\Private\LevelCombat.cpp" />
+    <ClInclude Include="..\Public\LevelTraining.h" />
+    <ClCompile Include="..\Private\LevelTraining.cpp" />
+    <ClInclude Include="..\Public\DropItem.h" />
+    <ClCompile Include="..\Private\DropItem.cpp" />
+    <ClInclude Include="..\Public\LevelDungeon.h" />
+    <ClCompile Include="..\Private\LevelDungeon.cpp" />
+    <ClInclude Include="..\Public\LevelRaid.h" />
+    <ClInclude Include="..\Public\VenusReward.h" />
+    <ClCompile Include="..\Private\LevelRaid.cpp" />
+    <ClCompile Include="..\Private\DuelHUD.cpp" />
+    <ClInclude Include="..\Public\DuelPresentation.h" />
+    <ClInclude Include="..\Public\LevelDuel.h" />
+    <ClCompile Include="..\Private\LevelDuel.cpp" />
+    <ClInclude Include="..\Public\FieldOverlay.h" />
+    <ClCompile Include="..\Private\FieldOverlay.cpp" />
+    <ClInclude Include="..\Public\ActorMotion.h" />
+    <ClCompile Include="..\Private\ActorMotion.cpp" />
+    <ClInclude Include="..\Public\Character.h" />
+    <ClCompile Include="..\Private\Character.cpp" />
+    <ClInclude Include="..\Public\Player.h" />
+    <ClCompile Include="..\Private\Player.cpp" />
+    <ClInclude Include="..\Public\PlayerJob.h" />
+    <ClCompile Include="..\Private\Effect_Breaker.cpp" />
+    <ClInclude Include="..\Private\Effect_Breaker.h" />
+    <ClInclude Include="..\Public\ImperialKnight.h" />
+    <ClCompile Include="..\Private\ImperialKnight.cpp" />
+    <ClInclude Include="..\Public\Slayer.h" />
+    <ClCompile Include="..\Private\Slayer.cpp" />
+    <ClInclude Include="..\Public\Monster.h" />
+    <ClCompile Include="..\Private\Monster.cpp" />
+    <ClInclude Include="..\Public\Effect.h" />
+    <ClInclude Include="..\Public\Effect_Venus.h" />
+    <ClInclude Include="..\Private\VenusPatterns.h" />
+    <ClInclude Include="..\Public\Effect_Vanitas.h" />
+    <ClInclude Include="..\Public\Effect_Paradox.h" />
+    <ClInclude Include="..\Public\Effect_Harbor.h" />
+    <ClCompile Include="..\Private\Effect.cpp" />
+    <ClCompile Include="..\Private\EffectCatalog.cpp" />
+    <ClCompile Include="..\Private\Effect_Cast.cpp" />
+    <ClCompile Include="..\Private\Effect_HandlingSword.cpp" />
+    <ClCompile Include="..\Private\Effect_Venus.cpp" />
+    <ClCompile Include="..\Private\Effect_Vanitas.cpp" />
+    <ClCompile Include="..\Private\Effect_Paradox.cpp" />
+    <ClCompile Include="..\Private\Effect_Harbor.cpp" />
+    <ClInclude Include="..\Public\NetworkManager.h" />
+    <ClCompile Include="..\Private\NetworkManager.cpp" />
+    <ClInclude Include="..\Private\NetworkManager_Transport.h" />
+    <ClCompile Include="..\Private\NetworkManager_Send.cpp" />
+    <ClCompile Include="..\Private\NetworkManager_Receive.cpp" />
+    <ClInclude Include="..\Public\Replication.h" />
+    <ClCompile Include="..\Private\Replication.cpp" />
+    <ClInclude Include="..\Public\BackGround.h" />
+    <ClCompile Include="..\Private\BackGround.cpp" />
+    <ClInclude Include="..\Public\UIText.h" />
+    <ClInclude Include="..\..\Core\Public\UIFont.h" />
+    <ClCompile Include="..\Private\UIText.cpp" />
+    <ClInclude Include="..\Public\UIWidgetBuilder.h" />
+    <ClCompile Include="..\Private\UIWidgetBuilder.cpp" />
+    <ClInclude Include="..\Public\UIWidgetState.h" />
+    <ClInclude Include="..\Public\UIWindow.h" />
+    <ClCompile Include="..\Private\UIWindow.cpp" />
+    <ClCompile Include="..\Private\UIWindow_Artwork.cpp" />
+    <ClCompile Include="..\Private\UIWindow_Canvas.cpp" />
+    <ClInclude Include="..\Public\UIInputRouter.h" />
+    <ClCompile Include="..\Private\UIInputRouter.cpp" />
+    <ClInclude Include="..\Public\LobbyScreen.h" />
+    <ClCompile Include="..\Private\LobbyScreen.cpp" />
+    <ClInclude Include="..\Public\LoginSettings.h" />
+    <ClCompile Include="..\Private\LoginSettings.cpp" />
+    <ClInclude Include="..\Public\AdvancementMovie.h" />
+    <ClCompile Include="..\Private\AdvancementMovie.cpp" />
+    <ClInclude Include="..\Public\CharacterSelectScreen.h" />
+    <ClCompile Include="..\Private\CharacterSelectScreen.cpp" />
+    <ClCompile Include="..\Private\CharacterSelectSlots.cpp" />
+    <ClInclude Include="..\Public\CharacterSelection.h" />
+    <ClInclude Include="..\Public\SlotViewport.h" />
+    <ClCompile Include="..\Private\SlotViewport.cpp" />
+    <ClCompile Include="..\Private\ChatInput.cpp" />
+    <ClInclude Include="..\Public\ChatPanel.h" />
+    <ClInclude Include="..\Private\GdiPlus_Defines.h" />
+    <ClCompile Include="..\Private\ChatPanel.cpp" />
+    <ClInclude Include="..\Public\ChatWindow.h" />
+    <ClCompile Include="..\Private\ChatWindow.cpp" />
+    <ClCompile Include="..\Private\ChatProcess.cpp" />
+    <ClInclude Include="..\Public\PotionQuick.h" />
+    <ClCompile Include="..\Private\PotionQuick.cpp" />
+    <ClInclude Include="..\Public\UIInventory.h" />
+    <ClInclude Include="..\Public\UIChannel.h" />
+    <ClInclude Include="..\Public\UICharacterInfo.h" />
+    <ClCompile Include="..\Private\UIInventory.cpp" />
+    <ClCompile Include="..\Private\UIChannel.cpp" />
+    <ClCompile Include="..\Private\UIEpic.cpp" />
+    <ClCompile Include="..\Private\UICharacterInfo.cpp" />
+    <ClInclude Include="..\Public\UISkillTree.h" />
+    <ClCompile Include="..\Private\UISkillTree.cpp" />
+    <ClInclude Include="..\Public\Purchase.h" />
+    <ClCompile Include="..\Private\Purchase.cpp" />
+    <ClInclude Include="..\Public\UIAuction.h" />
+    <ClCompile Include="..\Private\UIAuction.cpp" />
+    <ClInclude Include="..\Public\UIMarket.h" />
+    <ClCompile Include="..\Private\UIMarket.cpp" />
+    <ClInclude Include="..\Public\UIShop.h" />
+    <ClCompile Include="..\Private\UIShop.cpp" />
+    <ClInclude Include="..\Public\UITrade.h" />
+    <ClCompile Include="..\Private\UITrade.cpp" />
+    <ClInclude Include="..\Public\UIMenu.h" />
+    <ClInclude Include="..\Public\UIWorldMap.h" />
+    <ClInclude Include="..\Public\ParadoxEntrance.h" />
+    <ClCompile Include="..\Private\UIMenu.cpp" />
+    <ClCompile Include="..\Private\UIWorldMap.cpp" />
+    <ClCompile Include="..\Private\ParadoxEntrance.cpp" />
+    <ClInclude Include="..\Public\UISettings.h" />
+    <ClCompile Include="..\Private\UISettings.cpp" />
+    <ClInclude Include="..\Public\UIRaidInfo.h" />
+    <ClInclude Include="..\Public\UIVenus.h" />
+    <ClInclude Include="..\Public\UIParty.h" />
+    <ClCompile Include="..\Private\UIRaidInfo.cpp" />
+    <ClCompile Include="..\Private\UIVenus.cpp" />
+    <ClCompile Include="..\Private\UIParty.cpp" />
+    <ClInclude Include="..\Public\UIDuel.h" />
+    <ClCompile Include="..\Private\UIDuel.cpp" />
+    <ClInclude Include="..\Public\KeyBindings.h" />
+    <ClCompile Include="..\Private\KeyBindings.cpp" />
+    <ClInclude Include="..\Public\PlayerController.h" />
+    <ClCompile Include="..\Private\PlayerController.cpp" />
+    <ClInclude Include="..\Public\Client_Defines.h" />
+    <ClInclude Include="..\..\Core\Public\EffectStyle.h" />
+  </ItemGroup>
+  <ItemGroup><ProjectReference Include="..\..\Engine\Default\Engine.vcxproj"><Project>{F2775181-BCFD-50CC-ACFD-994999F259C8}</Project></ProjectReference>
+    <ProjectReference Include="..\..\Shared\Default\Shared.vcxproj"><Project>{961E5759-AE81-50FF-9ACB-F7A09FACDDD4}</Project></ProjectReference>
+    <ProjectReference Include="..\..\Chat\Default\Chat.vcxproj">
+      <Project>{F7424D14-0011-440C-94E0-C656EEB33B9E}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <!-- WinMain만 제외하고 Client.exe와 동일한 obj를 보관한다. ClientEditor는 이 라이브러리에 도구만 연결한다. -->
+  <ItemGroup>
+    <ClientSource Include="@(ClCompile)" Exclude="WinMain.cpp" />
+    <ClientObject Include="@(ClientSource->'$(IntDir)%(Filename).obj')" />
+  </ItemGroup>
+  <Target Name="BuildClientRuntime" AfterTargets="Link" Inputs="@(ClientObject);$(MSBuildProjectFullPath)" Outputs="$(OutDir)ClientRuntime.lib">
+    <Lib Sources="@(ClientObject)" OutputFile="$(OutDir)ClientRuntime.lib" TargetMachine="MachineX64" />
+    <ItemGroup><FileWrites Include="$(OutDir)ClientRuntime.lib" /></ItemGroup>
+  </Target>
+  <Target Name="InstallClient" AfterTargets="Build">
+    <PropertyGroup>
+      <ClientInstallDir>$(DnfRoot)Bin\</ClientInstallDir>
+      <ClientInstallDir Condition="'$(Configuration)'=='Debug'">$(DnfRoot)Bin\Debug\</ClientInstallDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(ClientInstallDir);$(ClientInstallDir)ShaderFiles" />
+    <Copy SourceFiles="$(TargetPath);$(OutDir)Engine.dll" DestinationFolder="$(ClientInstallDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(OutDir)ShaderFiles\Shader_VtxTex.cso" DestinationFolder="$(ClientInstallDir)ShaderFiles" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="ConnectClientResources" AfterTargets="InstallClient">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(DnfRoot)Assets\ConnectClientResources.ps1&quot;" ContinueOnError="WarnAndContinue" />
+  </Target>
+</Project>

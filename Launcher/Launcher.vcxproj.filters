@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Launcher"><UniqueIdentifier>{4FF3C9EE-2E42-55B7-BD68-FA1724FB17AB}</UniqueIdentifier></Filter>
+    <Filter Include="Scripts"><UniqueIdentifier>{198623D8-D9C6-5A02-BA61-840EEE4CD7B9}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Launcher.cs"><Filter>Launcher</Filter></None>
+    <None Include="Build.cmd"><Filter>Scripts</Filter></None>
+    <None Include="Test.ps1"><Filter>Scripts</Filter></None>
+  </ItemGroup>
+</Project>
