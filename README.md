@@ -50,7 +50,7 @@ Check_Action(iStart < iEnd, strAt + " Logic과 Collider 판정 구간이 겹치�
 
 ## 자원 공유
 
-같은 캐릭터가 여러 명 등장하면 같은 도트 시트를 반복해서 읽을 수 있습니다. [레벨의 텍스처 목록](Client/Private/SpriteAsset.cpp#L449-L469)에서 이미 준비된 키를 먼저 확인해 같은 텍스처를 다시 만들지 않도록 했습니다.
+같은 외형의 캐릭터마다 도트 시트를 따로 읽으면 동일한 그림이 메모리에 여러 번 올라갑니다. 반대로 재생 위치까지 공유하면 한 캐릭터가 동작을 바꿀 때 다른 캐릭터의 자세도 바뀝니다. [레벨의 텍스처 목록](Client/Private/SpriteAsset.cpp#L449-L469)에서 이미 준비된 키를 먼저 확인해 같은 텍스처를 다시 만들지 않도록 했습니다.
 
 ~~~cpp
 if (m_pTextures->contains(key))
@@ -92,10 +92,10 @@ auto& Sample = m_Samples[Slot.iSample];
 
 ## 입력 한 건이 전투에 반영되는 과정
 
-클라이언트가 입력을 보내면 서버가 전투를 판정하고, 캐릭터는 서버에서 받은 상태로 자세를 정합니다. 편집기에서는 같은 게임 화면에서 공격의 판정 구간을 조정할 수 있습니다.
+여러 플레이어가 같은 적을 공격할 때 각 화면이 보여 주는 위치에는 통신 지연만큼 차이가 생길 수 있습니다. 각자 화면에서 타격을 판정하면 같은 공격의 결과가 달라집니다. 클라이언트는 사용한 스킬을 보내고, 서버는 전투 방의 시간과 충돌 영역을 기준으로 피해를 확정합니다.
 
 1. [클라이언트](Client/Private/PlayerController.cpp#L33)가 공격 슬롯을 선택합니다. [공통 인코더](Shared/Private/PacketMessages.cpp#L166)가 메시지 타입에서 패킷 번호를 구하고 본문을 바이트 배열에 기록합니다.
-2. [서버 세션](Server/Private/NetworkClientSession.cpp#L127)은 패킷이 완성되면 메시지와 세션 번호를 큐에 넣습니다. [월드 스레드](Server/Private/ServerApp.cpp#L209)는 [대기 벡터를 교환](Server/Private/InboundQueue.cpp#L57)하고 잠금을 푼 뒤 각 요청을 처리합니다.
+2. [서버 세션](Server/Private/NetworkClientSession.cpp#L127)은 패킷이 완성되면 메시지와 세션 번호를 큐에 넣습니다. [월드 스레드](Server/Private/ServerApp.cpp#L209)는 [대기 벡터를 교환](Server/Private/InboundQueue.cpp#L57)하고 잠금을 푼 뒤 각 요청을 처리합니다. 전투 계산이 끝날 때까지 수신 스레드가 기다릴 필요가 없습니다.
 3. [전투 방](Server/Private/GameRoom_Combat.cpp#L266)이 스킬 사용 조건을 확인합니다. 이후 [타격 구간과 충돌 영역](Server/Private/GameRoom_Combat.cpp#L416)을 검사해 피해를 적용합니다.
 4. [캐릭터](Client/Private/Character.cpp#L63)는 서버 상태로 자세를 구성합니다. [플레이어](Client/Private/Player.cpp#L28)는 직업별로 그릴 부위를 고른 뒤 공통 함수로 동작을 정하고, [엔진](Engine/Private/SpriteObject.cpp#L19)이 부위 목록을 그립니다.
 
