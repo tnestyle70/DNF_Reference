@@ -6,7 +6,9 @@
 
 [프로젝트 영상](https://geonbo-game-client.kind-bead-3249.chatgpt.site/#dnf) · [노션 포트폴리오](https://shy-scorpio-3d0.notion.site/43bb8c3c75e281b8b791cdfcb9bf6da3) · [기술소개서 PDF](https://geonbo-game-client.kind-bead-3249.chatgpt.site/media/presentation.pdf) · [코드리뷰서 PDF](https://geonbo-game-client.kind-bead-3249.chatgpt.site/media/code-review.pdf)
 
-**목차**　[제작 도구](#제작-도구) · [자원 공유](#자원-공유) · [도트 렌더링](#도트의-윤곽과-부위-간격-유지) · [성능 분석](#cpu와-gpu의-그리기-비용-비교) · [전투 판정](#입력-한-건이-전투에-반영되는-과정) · [SQLite](#구매-결과를-저장해-중복-결제를-막았습니다) · [실행 환경](#공개-범위와-개발-환경)
+**목차**　[제작 도구](#제작-도구) · [자원 공유](#자원-공유) · [도트 렌더링](#도트의-윤곽과-부위-간격-유지) · [성능 분석](#cpu와-gpu의-그리기-비용-비교) · [전투 판정](#입력-한-건이-전투에-반영되는-과정) · [수신 큐](#잠금을-유지하는-시간을-줄였습니다) · [SQLite](#구매-결과를-저장해-중복-결제를-막았습니다) · [실행 환경](#공개-범위와-개발-환경)
+
+**노션 코드 리뷰**　[01 제작 도구](https://shy-scorpio-3d0.notion.site/43bb8c3c75e281d2b589d1662d2c7725) · [02 렌더링](https://shy-scorpio-3d0.notion.site/43bb8c3c75e2810bbd4bce0a23388541) · [03 리소스 관리](https://shy-scorpio-3d0.notion.site/43bb8c3c75e28109bd5addcfd736eb6f) · [04 네트워크](https://shy-scorpio-3d0.notion.site/43bb8c3c75e2811ca6b2fe7805b74ee9) · [05 멀티스레드](https://shy-scorpio-3d0.notion.site/43bb8c3c75e28164a9eff9d460102b99) · [06 레이드](https://shy-scorpio-3d0.notion.site/43bb8c3c75e2814bbdcee9fe8ce23f0c) · [08 최적화와 프로파일링](https://shy-scorpio-3d0.notion.site/43cb8c3c75e28177b247dea9c3e149d7) · [09 계정과 구매 데이터](https://shy-scorpio-3d0.notion.site/43cb8c3c75e2810a9379fc9e3387caa9)
 
 ## 제작 도구
 
@@ -98,6 +100,27 @@ auto& Sample = m_Samples[Slot.iSample];
 2. [서버 세션](Server/Private/NetworkClientSession.cpp#L127)은 패킷이 완성되면 메시지와 세션 번호를 큐에 넣습니다. [월드 스레드](Server/Private/ServerApp.cpp#L209)는 [대기 벡터를 교환](Server/Private/InboundQueue.cpp#L57)하고 잠금을 푼 뒤 각 요청을 처리합니다. 전투 계산이 끝날 때까지 수신 스레드가 기다릴 필요가 없습니다.
 3. [전투 방](Server/Private/GameRoom_Combat.cpp#L266)이 스킬 사용 조건을 확인합니다. 이후 [타격 구간과 충돌 영역](Server/Private/GameRoom_Combat.cpp#L416)을 검사해 피해를 적용합니다.
 4. [캐릭터](Client/Private/Character.cpp#L63)는 서버 상태로 자세를 구성합니다. [플레이어](Client/Private/Player.cpp#L28)는 직업별로 그릴 부위를 고른 뒤 공통 함수로 동작을 정하고, [엔진](Engine/Private/SpriteObject.cpp#L19)이 부위 목록을 그립니다.
+
+### 잠금을 유지하는 시간을 줄였습니다
+
+[수신 스레드](Server/Private/InboundQueue.cpp#L5-L54)는 연결별 요청을 한 목록에 모으고, 월드 스레드는 그 요청으로 전투 상태를 갱신합니다. 요청을 하나씩 복사하며 잠금을 유지하면 대기 중인 요청이 많을수록 새 입력을 받는 일도 늦어집니다.
+
+[Wait_Swap](Server/Private/InboundQueue.cpp#L57-L71)은 이전 요청을 먼저 비우고 두 벡터의 저장 공간을 맞바꿉니다. 아래는 함수 본문의 발췌입니다.
+
+~~~cpp
+messages.clear();
+
+unique_lock lock(m_Lock);
+
+if (m_Pending.empty())
+{
+    m_Ready.wait_for(lock, chrono::milliseconds(5));
+}
+
+messages.swap(m_Pending);
+~~~
+
+함수가 끝나면 잠금이 풀립니다. 월드 스레드가 가져간 요청을 처리하는 동안 수신 스레드는 빈 목록에 다음 요청을 추가할 수 있습니다. 교환이 끝난 뒤 들어온 입력은 다음 묶음에서 처리합니다.
 
 ## 프로젝트 구성
 
