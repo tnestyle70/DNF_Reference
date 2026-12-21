@@ -8,7 +8,7 @@
 
 **목차**　[제작 도구](#제작-도구) · [자원 공유](#자원-공유) · [도트 렌더링](#도트의-윤곽과-부위-간격-유지) · [성능 분석](#cpu와-gpu의-그리기-비용-비교) · [전투 판정](#입력-한-건이-전투에-반영되는-과정) · [수신 큐](#잠금을-유지하는-시간을-줄였습니다) · [SQLite](#구매-결과를-저장해-중복-결제를-막았습니다) · [실행 환경](#공개-범위와-개발-환경)
 
-**노션 코드 리뷰**　[01 제작 도구](https://shy-scorpio-3d0.notion.site/43bb8c3c75e281d2b589d1662d2c7725) · [02 렌더링](https://shy-scorpio-3d0.notion.site/43bb8c3c75e2810bbd4bce0a23388541) · [03 리소스 관리](https://shy-scorpio-3d0.notion.site/43bb8c3c75e28109bd5addcfd736eb6f) · [04 네트워크](https://shy-scorpio-3d0.notion.site/43bb8c3c75e2811ca6b2fe7805b74ee9) · [05 멀티스레드](https://shy-scorpio-3d0.notion.site/43bb8c3c75e28164a9eff9d460102b99) · [06 레이드](https://shy-scorpio-3d0.notion.site/43bb8c3c75e2814bbdcee9fe8ce23f0c) · [08 최적화와 프로파일링](https://shy-scorpio-3d0.notion.site/43cb8c3c75e28177b247dea9c3e149d7) · [09 계정과 구매 데이터](https://shy-scorpio-3d0.notion.site/43cb8c3c75e2810a9379fc9e3387caa9)
+**노션 코드 리뷰**　[01 제작 도구](https://shy-scorpio-3d0.notion.site/43cb8c3c75e281229c60fc6cb189b82c) · [02 렌더링](https://shy-scorpio-3d0.notion.site/43cb8c3c75e28152816bc1c5e9a91fb3) · [03 리소스 관리](https://shy-scorpio-3d0.notion.site/43cb8c3c75e281eba3f7d537de074fb7) · [04 네트워크](https://shy-scorpio-3d0.notion.site/43cb8c3c75e281da8a70deebfe556f6f) · [05 멀티스레드](https://shy-scorpio-3d0.notion.site/43cb8c3c75e2810993abed1a4fbe5d9c) · [06 레이드](https://shy-scorpio-3d0.notion.site/43cb8c3c75e2816c940cc2900ec0bcad) · [08 최적화와 프로파일링](https://shy-scorpio-3d0.notion.site/43cb8c3c75e2810fb6d1ff27c6b757e8) · [09 계정과 구매 데이터](https://shy-scorpio-3d0.notion.site/43cb8c3c75e2812ab95ddc21ba733097)
 
 ## 제작 도구
 
